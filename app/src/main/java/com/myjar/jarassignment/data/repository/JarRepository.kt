@@ -10,9 +10,9 @@ interface JarRepository {
 }
 
 class JarRepositoryImpl(
-    private val apiService: ApiService
+    private val apiService: ApiService,
 ) : JarRepository {
     override suspend fun fetchResults(): Flow<List<ComputerItem>> = flow {
-        apiService.fetchResults()
+        emit(apiService.fetchResults())
     }
 }
